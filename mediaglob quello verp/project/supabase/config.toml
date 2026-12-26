@@ -1,0 +1,5 @@
+[functions.send-secret-unlock-alert]
+verify_jwt = false
+
+[functions.send-site-event-alert]
+verify_jwt = false

@@ -1,0 +1,29 @@
+{
+  "name": "MediaGlobal — Intermediazioni Immobiliari & Aziendali",
+  "short_name": "MediaGlobal",
+  "description": "Intermediazioni immobiliari e aziendali in Italia e all'estero.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0f172a",
+  "theme_color": "#0f172a",
+  "icons": [
+    {
+      "src": "/Screenshot_20261106_183830_cn_wps_moffice_eng_PDFReader1.jpg",
+      "sizes": "192x192",
+      "type": "image/jpeg",
+      "purpose": "any"
+    },
+    {
+      "src": "/Screenshot_20261106_183830_cn_wps_moffice_eng_PDFReader1.jpg",
+      "sizes": "512x512",
+      "type": "image/jpeg",
+      "purpose": "any"
+    },
+    {
+      "src": "/Screenshot_20261106_183830_cn_wps_moffice_eng_PDFReader1.jpg",
+      "sizes": "any",
+      "type": "image/jpeg",
+      "purpose": "maskable"
+    }
+  ]
+}
