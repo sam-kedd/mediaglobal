@@ -1,4 +1,4 @@
-const CACHE = 'mediaglobal-v18';
+const CACHE = 'mediaglobal-v19';
 const ASSETS = ['/', '/index.html', '/manifest.json', '/Screenshot_20261106_183830_cn_wps_moffice_eng_PDFReader1.jpg'];
 
 self.addEventListener('install', (e) => {
@@ -13,16 +13,14 @@ self.addEventListener('activate', (e) => {
 
 self.addEventListener('fetch', (e) => {
   if (e.request.method !== 'GET') return;
+  // Prima la rete, così gli aggiornamenti si vedono subito; la copia salvata serve solo senza connessione.
   e.respondWith(
-    caches.match(e.request).then((cached) => {
-      const fetchPromise = fetch(e.request).then((response) => {
-        if (response && response.status === 200 && response.type === 'basic') {
-          const clone = response.clone();
-          caches.open(CACHE).then((c) => c.put(e.request, clone));
-        }
-        return response;
-      }).catch(() => cached);
-      return cached || fetchPromise;
-    })
+    fetch(e.request).then((response) => {
+      if (response && response.status === 200 && response.type === 'basic') {
+        const clone = response.clone();
+        caches.open(CACHE).then((c) => c.put(e.request, clone));
+      }
+      return response;
+    }).catch(() => caches.match(e.request))
   );
 });
